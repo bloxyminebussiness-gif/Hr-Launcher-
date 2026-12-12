@@ -47,6 +47,10 @@ jobs:
           ./scripts/languagelist_updater.sh
           mkdir out
 
+      - name: Rename app
+        run: |
+          sed -i 's/Amethyst/Hr Launcher/g' app_pojavlauncher/build.gradle app_pojavlauncher/src/main/res/values*/strings.xml
+
       - name: Build Debug .apk
         run: |
           # Build the launcher
@@ -62,3 +66,4 @@ jobs:
         with:
           name: app-debug (recommended)
           path: out/app-debug.*
+          
